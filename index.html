@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preston Agbor | Cloud & Cybersecurity Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="description" content="Cloud & cybersecurity portfolio by Preston Agbor – Security+, AWS Cloud Practitioner & AWS AI Practitioner certified, WGU Cybersecurity student, and AWS Skills Center Arlington staff member. Live AWS labs, projects, and Skills Center events." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <!-- Open Graph META Tags -->
+  <meta property="og:title" content="Preston Agbor | Cloud & Cybersecurity Portfolio" />
+  <meta property="og:description" content="Cloud & cybersecurity portfolio by Preston Agbor – Security+, AWS Cloud Practitioner & AWS AI Practitioner certified, WGU Cybersecurity student, and AWS Skills Center Arlington staff member. Live AWS labs, projects, and Skills Center events." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dv6vzk3rkwsmc.cloudfront.net" />
+  <meta property="og:image" content="https://dv6vzk3rkwsmc.cloudfront.net/preview.png" />
+
+  <!-- Twitter Card META Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preston Agbor | Cloud & Cybersecurity Portfolio">
+  <meta name="twitter:description" content="Cloud & cybersecurity portfolio by Preston Agbor – Security+, AWS Cloud Practitioner & AWS AI Practitioner certified, WGU Cybersecurity student, and AWS Skills Center Arlington staff member. Live AWS labs, projects, and Skills Center events.">
+  <meta name="twitter:image" content="https://dv6vzk3rkwsmc.cloudfront.net/preview.png">
+
+  <style>
+    :root {
+      --bg: #050308;
+      --surface: #0a050f;
+      --surface-alt: #100717;
+      --accent: #ff4b8b;
+      --accent-soft: rgba(255, 75, 139, 0.16);
+      --accent-strong: rgba(255, 75, 139, 0.35);
+      --text-main: #faf5ff;
+      --text-muted: #b9a6ce;
+      --border-subtle: #25152f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #ff6a9e10, transparent 55%),
+        radial-gradient(circle at bottom right, #ff335510, transparent 55%),
+        var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* smooth scroll for all anchor jumps */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.1s ease, text-decoration-color 0.1s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* LANDING OVERLAY */
+    #landing {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at top left, #ff6a9e22, transparent 55%),
+        radial-gradient(circle at bottom right, #ff335522, transparent 55%),
+        #050308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+
+      /* animation bits */
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* when we add this class, overlay fades + slides up */
+    #landing.fade-out {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+    }
+
+    .landing-inner {
+      max-width: 420px;
+    }
+
+    .landing-button {
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff4b8b, #ff3355);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .landing-button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 3, 12, 0.92),
+        rgba(5, 3, 12, 0.82),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: radial-gradient(circle at 30% 20%, #ff7da8, #3b1020 55%, #050308);
+      box-shadow: 0 0 0 2px rgba(255, 75, 139, 0.18);
+    }
+
+    .nav-title-main {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-title-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    nav a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-main);
+      text-decoration: none;
+      background: rgba(5, 3, 12, 0.7);
+    }
+
+    .tagline-pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 2, 10, 0.8);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tagline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      /* changed from pink to green */
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    section[id] {
+      margin-bottom: 42px;
+      scroll-margin-top: 80px;
+    }
+
+    /* section scroll reveal */
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.7fr);
+      gap: 28px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 38px);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtext {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e7ddff;
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 2, 10, 0.9);
+      color: var(--text-muted);
+    }
+
+    .pill strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-main {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff4b8b, #ff3355);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 4, 20, 0.9);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top, #ff4b8b20, transparent 60%),
+        var(--surface);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px 18px 18px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-right-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-right-card {
+      padding: 12px 12px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 2, 10, 0.9);
+      margin-bottom: 10px;
+    }
+
+    .hero-right-card h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .hero-right-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .hero-right-footer {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Card base + hover motion */
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 14px 12px;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255, 75, 139, 0.26), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.92);
+      border-color: var(--accent-strong);
+      background: radial-gradient(circle at top, var(--accent-soft), var(--surface));
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: #e5daff;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 2, 10, 0.85);
+      color: var(--text-muted);
+    }
+
+    .bullet-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .bullet-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .bullet-cols h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .bullet-cols ul {
+      list-style: disc;
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .experience-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .experience-item {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 14px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .experience-item::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255, 75, 139, 0.18), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .experience-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.9);
+      border-color: var(--accent-strong);
+      background: radial-gradient(circle at top, rgba(255, 75, 139, 0.18), var(--surface));
+    }
+
+    .experience-item:hover::after {
+      opacity: 1;
+    }
+
+    .experience-item h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .experience-item strong {
+      color: var(--text-main);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .events-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .event-card {
+      background: var(--surface-alt);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 14px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .event-card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255, 75, 139, 0.18), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.9);
+      border-color: var(--accent-strong);
+      background: radial-gradient(circle at top, rgba(255, 75, 139, 0.12), var(--surface-alt));
+    }
+
+    .event-card:hover::after {
+      opacity: 1;
+    }
+
+    .event-title {
+      font-size: 14px;
+      margin-bottom: 2px;
+      color: var(--text-main);
+    }
+
+    .event-meta {
+      font-size: 11px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .event-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 16px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.7);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px 30px;
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Full-screen story overlays (memoir pages) */
+    .story-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 75, 139, 0.3), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.9), #050308f5);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .story-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .story-panel {
+      width: min(720px, 100%);
+      max-height: min(80vh, 780px);
+      background: var(--surface-alt);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
+      padding: 20px 22px 18px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .story-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: none;
+      background: rgba(15, 7, 25, 0.9);
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .story-close:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .story-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .story-title {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .story-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .story-body p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e7ddff;
+      margin-bottom: 10px;
+    }
+
+    .story-body ul {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e7ddff;
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .story-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .story-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 3, 14, 0.95);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- LANDING OVERLAY -->
+  <div id="landing">
+    <div class="landing-inner">
+      <button id="enter-portfolio" class="landing-button">
+        Enter Portfolio
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="nav-avatar"></div>
+        <div>
+          <div class="nav-title-main">Preston Agbor</div>
+          <div class="nav-title-sub">
+            Cloud & Cybersecurity Portfolio
+          </div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#focus">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#events">Skills Center Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="top">
+      <span class="tagline-pill">
+        <span class="tagline-dot"></span>
+        Live ON AWS
+      </span>
+
+      <div class="hero">
+        <div>
+          <h1>Cloud & Cybersecurity Lab</h1>
+          <p class="hero-subtext">Hey, I’m Preston.</p>
+          <p class="hero-body">
+            I’m CompTIA Security+, AWS Cloud & AI Practitioner certified,
+            and i'm a Western Governors University Cybersecurity student, 
+            and AWS Skills Center Arlington staff member. This site is my 
+            live lab where I deploy real AWS projects, break things 
+            (safely), fix them, and document what I learn as I go.
+          </p>
+
+          <div class="hero-pills">
+            <span class="pill"><strong>Focus:</strong> AWS cloud, security, and real-world labs</span>
+            <span class="pill"><strong>Certs:</strong> Security+ • AWS Cloud • AWS AI Practitioner</span>
+            <span class="pill"><strong>Stack:</strong> S3 static hosting • CloudFront • IAM + MFA</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#labs" class="btn-main">
+              View projects & labs
+              <span>↓</span>
+            </a>
+            <a href="#events" class="btn-secondary">
+              See Skills Center info
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="hero-right-title">Portfolio snapshot</div>
+
+          <div class="hero-right-card">
+            <h3>Live on AWS, not just on paper</h3>
+            <p>
+              This portfolio itself is an AWS project: static hosting on
+              Amazon S3 in us-east-1, served globally through Amazon
+              CloudFront, locked down with IAM users, groups, and MFA.
+            </p>
+          </div>
+
+          <div class="hero-right-card">
+            <h3>Cloud & security story</h3>
+            <p>
+              I talk to learners about the cloud every day at the AWS Skills
+              Center and then come here to build the same concepts:
+              identity, least privilege, networking basics, and secure web
+              workloads.
+            </p>
+          </div>
+
+          <div class="hero-right-footer">
+            As this grows, I’ll add diagrams, misconfig “break & fix” labs,
+            and serverless pieces behind this front-end.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LIVE LAB JOURNAL -->
+    <section id="labs" class="section-reveal">
+      <h2 class="section-title">Live Lab Journal</h2>
+      <p class="section-subtitle">
+        What I’ve actually deployed, tested, or broken lately – with an AWS and security angle.
+      </p>
+
+      <div class="grid-3">
+        <div class="card" data-story="lab-s3-portfolio">
+          <div class="card-label">Now shipping</div>
+          <div class="card-title">Static portfolio on Amazon S3</div>
+          <p class="card-body">
+            Hosting this site as a static website from an S3 bucket in
+            us-east-1, served globally through Amazon CloudFront. Using
+            separate IAM users for admin vs. dev access, all protected with
+            MFA.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">S3 static hosting</span>
+            <span class="card-tag">CloudFront distribution</span>
+            <span class="card-tag">IAM users & groups</span>
+          </div>
+        </div>
+
+        <div class="card" data-story="lab-https-domain">
+          <div class="card-label">Up next</div>
+          <div class="card-title">HTTPS + custom domain</div>
+          <p class="card-body">
+            Next step is attaching a custom domain (like
+            <strong>prestonagbor.com</strong>) using Amazon Route 53 and an
+            ACM certificate so this portfolio is served over HTTPS with a
+            clean URL and proper TLS termination at CloudFront.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">Route 53</span>
+            <span class="card-tag">ACM</span>
+            <span class="card-tag">TLS / HTTPS</span>
+          </div>
+        </div>
+
+        <div class="card" data-story="lab-serverless-contact">
+          <div class="card-label">Planned</div>
+          <div class="card-title">Serverless contact form</div>
+          <p class="card-body">
+            Design a simple “Contact Me” API using API Gateway + Lambda +
+            Amazon SES to send emails from this site without exposing any
+            credentials in the front-end, with logging and IAM least
+            privilege.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">API Gateway</span>
+            <span class="card-tag">Lambda</span>
+            <span class="card-tag">SES</span>
+            <span class="card-tag">Serverless</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-subtitle" style="margin-top: 10px;">
+        Every time I finish a lab, I’ll add a short write-up here – what I
+        tried, what broke, and what I’d do differently next time.
+      </p>
+    </section>
+
+    <!-- CLOUD & SECURITY FOCUS -->
+    <section id="focus" class="section-reveal">
+      <h2 class="section-title">Cloud & Security Focus</h2>
+      <p class="section-subtitle">
+        Not just a list of buzzwords – these are the areas I’m actively learning and applying.
+      </p>
+
+      <div class="bullet-cols">
+        <div>
+          <h3>AWS core • Foundations</h3>
+          <ul>
+            <li>
+              S3 static hosting, CloudFront distributions, IAM users/groups,
+              MFA, and understanding how requests actually flow.
+            </li>
+            <li>
+              Pushing everything through an AWS-native stack so I can talk
+              through diagrams, not just theory.
+            </li>
+            <li>
+              Cost awareness using AWS free-tier friendly patterns for
+              portfolios and labs.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Security • Defensive mindset</h3>
+          <ul>
+            <li>
+              CompTIA Security+ foundations: identity, access control,
+              network security, risk, and incident response.
+            </li>
+            <li>
+              IAM least privilege, MFA everywhere, and avoiding public
+              buckets unless there’s a deliberate reason.
+            </li>
+            <li>
+              Planning “misconfig and fix” labs to practice detection,
+              response, and documentation.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bullet-cols" style="margin-top: 18px;">
+        <div>
+          <h3>Tooling & workflow</h3>
+          <ul>
+            <li>
+              Comfortable inside the AWS Console, reading docs, and mapping
+              architecture diagrams to real configurations.
+            </li>
+            <li>
+              Building repeatable patterns I can later move into IaC or
+              automation.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Front-end & UX</h3>
+          <ul>
+            <li>
+              Clean, simple UIs like this portfolio – pink/red accents, dark
+              theme, and clear sections over flashy animations.
+            </li>
+            <li>
+              Treating this site as a living “cloud résumé” that updates as
+              my skills grow.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & LAB IDEAS -->
+    <section id="projects" class="section-reveal">
+      <h2 class="section-title">Projects & Lab Ideas</h2>
+      <p class="section-subtitle">
+        A growing list of things I’ve built or am planning to ship in this lab.
+      </p>
+
+      <div class="grid-3">
+        <div class="card" data-story="proj-portfolio-infra">
+          <div class="card-label">Deployed</div>
+          <div class="card-title">Portfolio infrastructure on AWS</div>
+          <p class="card-body">
+            Static site hosted on S3, distributed globally with CloudFront,
+            protected by IAM users and MFA. The main goal here was to understand 
+            how each piece talks to the other and how to keep it locked down while 
+            still being publicly accessible.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">S3 static hosting</span>
+            <span class="card-tag">CloudFront distribution</span>
+            <span class="card-tag">IAM hardening</span>
+          </div>
+        </div>
+
+        <div class="card" data-story="proj-break-fix">
+          <div class="card-label">Designing</div>
+          <div class="card-title">“Break & Fix” security lab</div>
+          <p class="card-body">
+            Intentionally misconfigure S3 or IAM in a safe environment, then
+            walk back through how to detect, fix, and prevent the issue using
+            logging and CloudTrail-style workflows.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">Misconfig simulation</span>
+            <span class="card-tag">Detection & response</span>
+          </div>
+        </div>
+
+        <div class="card" data-story="proj-cloud-resume">
+          <div class="card-label">Planned</div>
+          <div class="card-title">Cloud résumé & cert tracker</div>
+          <p class="card-body">
+            A front-end section that tracks certs (Security+, AWS Cloud, AWS AI
+            Practitioner) and future goals, backed by structured data or a
+            small API later.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag">Portfolio UX</span>
+            <span class="card-tag">Cert timeline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SNAPSHOT -->
+    <section id="experience" class="section-reveal">
+      <h2 class="section-title">Experience Snapshot</h2>
+      <p class="section-subtitle">
+        How this portfolio ties into my work and education.
+      </p>
+
+      <div class="experience-grid">
+        <div class="experience-item">
+          <h3>AWS Skills Center (Arlington)</h3>
+          <p>
+            Guest Services & Cloud Learning • Customer-facing<br />
+            I work inside an AWS learning space, helping people get hands-on
+            with the cloud. This portfolio lets me practice the same concepts
+            I talk about on the job and turn them into real, visible projects.
+          </p>
+        </div>
+
+        <div class="experience-item">
+          <h3>WGU – B.S. Cybersecurity & Info Assurance</h3>
+          <p>
+            Student • Security foundations & labs<br />
+            Studying core security concepts while applying them here:
+            identity, network security, risk, and incident response — plus
+            building a habit of documenting what I do.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-grid" style="margin-top: 16px;">
+        <div class="experience-item">
+          <h3>Hands-on certifications</h3>
+          <p>
+            CompTIA Security+ • AWS Certified Cloud Practitioner • AWS
+            Certified AI Practitioner<br />
+            This site is where those certs turn into something visible:
+            configs, diagrams, and write-ups instead of just badges on a
+            profile.
+          </p>
+        </div>
+
+        <div class="experience-item">
+          <h3>What I’m aiming for</h3>
+          <p>
+            Entry-level roles across cloud, support, or
+            security where I can keep building on AWS, contribute to real
+            workloads, and bring this “lab in public” mindset to a team.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWS SKILLS CENTER EVENTS -->
+    <section id="events" class="section-reveal">
+      <h2 class="section-title">AWS Skills Center Arlington • Events & Classes</h2>
+      <p class="section-subtitle">
+        I work at the AWS Skills Center in Arlington and stay close to the training and
+        events happening in the space. Here are some current offerings and examples of what we run there.
+      </p>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-meta">AI Learning Series • Ongoing</div>
+          <div class="event-title">
+            Becoming an AI Practitioner (Parts 1–5)
+          </div>
+          <p>
+            A 5-part series that walks through AI foundations, generative AI,
+            prompts, foundation models, customization, and responsible AI —
+            designed to help you prepare for the AWS Certified AI Practitioner exam.
+          </p>
+          <div class="event-link">
+            <a href="https://aws.amazon.com/training/skills-centers/arlington-skills-center/"
+               target="_blank" rel="noopener">
+              Register for free classes ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-meta">Exam prep • Skills Center</div>
+          <div class="event-title">
+            Exam Prep – AWS Certified AI Practitioner (AIF-C01)
+          </div>
+          <p>
+            A skills-focused session that covers the exam structure, domains,
+            sample questions, and test-taking strategies for the AWS Certified
+            AI Practitioner exam, delivered from the Skills Center.
+          </p>
+          <div class="event-link">
+            <a href="https://aws.amazon.com/training/skills-centers/arlington-skills-center/"
+               target="_blank" rel="noopener">
+              View exam prep offering ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-meta">Networking • Arlington</div>
+          <div class="event-title">
+            Holiday Sweater Party
+          </div>
+          <p>
+            Join us Thursday, December 11th, 2025 from 5:00 PM- 7:30 PM
+            for our final networking event of 2025 - a festive holiday
+            sweater celebration that's going to be absolutely incredible!
+          </p>
+          <p style="font-size: 11px; margin-top: 4px;">
+            Location: AWS Skills Center Arlington, 1550 G Crystal Drive, Arlington, VA 22202.
+          </p>
+          <div class="event-link">
+            <a href="https://pulse.aws/survey/JUCOUKZE?p=0"
+               target="_blank" rel="noopener">
+              Event details & registration ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-subtitle" style="margin-top: 10px;">
+        For the full list of current classes and events, visit the
+        <a href="https://aws.amazon.com/training/skills-centers/arlington-skills-center/"
+           target="_blank" rel="noopener">
+          official AWS Skills Center Arlington page
+        </a>.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-reveal">
+      <h2 class="section-title">Contact & Socials</h2>
+      <p class="section-subtitle">
+        Want to get in touch? I'm open to entry-level cloud / security roles and good conversations.
+      </p>
+
+      <div class="contact-box">
+        <p>
+          If you want to talk about cloud, security, or how I’m building this
+          portfolio on AWS, reach out. I’m actively building skills and
+          documenting everything here so you can see the progress.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn-main" href="mailto:preagbop@amazon.com">
+            Email Preston
+          </a>
+          <a class="btn-secondary"
+             href="https://www.linkedin.com/in/preston-agbor-090050358"
+             target="_blank" rel="noopener">
+            View LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      Built by <strong>Preston Agbor</strong> • Hosted on AWS (us-east-1)
+    </div>
+    <div>Last updated: December 2025.</div>
+  </footer>
+
+  <!-- STORY OVERLAYS -->
+  <!-- Lab: S3 portfolio -->
+  <div class="story-overlay" data-story="lab-s3-portfolio">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Live Lab Journal</div>
+      <div class="story-title">Static portfolio on Amazon S3</div>
+      <div class="story-meta">Deployed • us-east-1 • S3 + CloudFront + IAM</div>
+      <div class="story-pill-row">
+        <span class="story-pill">S3 website hosting</span>
+        <span class="story-pill">CloudFront cache invalidation</span>
+        <span class="story-pill">IAM users & MFA</span>
+      </div>
+      <div class="story-body">
+        <p>
+          This portfolio started as a simple HTML file sitting on my laptop. I wanted it
+          to actually live on AWS the same way I talk about to learners every day at the
+          Skills Center, so I turned it into a real deployment.
+        </p>
+        <p>
+          I created a dedicated S3 bucket, turned on static website hosting, and uploaded
+          <code>index.html</code>. At first, everything looked fine… until I fronted it
+          with CloudFront and realized changes weren’t showing up when I updated the file.
+        </p>
+        <p>
+          That’s where I hit my first “break & fix” moment: CloudFront was happily serving
+          old cached versions of my site even though S3 had the new file. The fix was
+          learning how <strong>invalidation</strong> actually works.
+        </p>
+        <ul>
+          <li>
+            I learned to invalidate specific paths like <code>/index.html</code> and <code>/</code> instead of
+            nuking the entire cache every time.
+          </li>
+          <li>
+            I wired updates into a simple routine: upload new file → create invalidation →
+            confirm through the CloudFront URL.
+          </li>
+          <li>
+            I separated admin IAM credentials from “everyday” access and locked everything
+            behind MFA so I’m not casually using a root-style account to update a website.
+          </li>
+        </ul>
+        <p>
+          Now, when I change this page, I actually understand what’s happening between:
+          browser → CloudFront edge location → S3 origin bucket → IAM controls. It’s not
+          just a static résumé anymore – it’s a small, living architecture I can confidently
+          walk through in an interview.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab: HTTPS + custom domain -->
+  <div class="story-overlay" data-story="lab-https-domain">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Live Lab Journal</div>
+      <div class="story-title">Planning HTTPS + a custom domain</div>
+      <div class="story-meta">Design phase • Route 53 + ACM + CloudFront</div>
+      <div class="story-pill-row">
+        <span class="story-pill">Route 53 hosted zones</span>
+        <span class="story-pill">ACM public certificates</span>
+        <span class="story-pill">TLS termination at CloudFront</span>
+      </div>
+      <div class="story-body">
+        <p>
+          Right now this portfolio lives at a CloudFront distribution URL. It works, but it
+          doesn’t feel like a real brand yet. The next move is to hang it off a custom
+          domain like <strong>prestonagbor.com</strong> and make sure everything is served
+          over HTTPS with a clean lock in the browser.
+        </p>
+        <p>
+          The plan is:
+        </p>
+        <ul>
+          <li>Register or point a domain into Route 53.</li>
+          <li>Create a public certificate in ACM in the same region as CloudFront (us-east-1).</li>
+          <li>Attach that certificate to the CloudFront distribution and add the domain as an alternate CNAME.</li>
+          <li>Update Route 53 records so the domain points at the CloudFront distribution, not directly at S3.</li>
+        </ul>
+        <p>
+          The security mindset here is simple: the only public entry point should be CloudFront,
+          with TLS terminating there. S3 stays private behind “origin access” and IAM, and the
+          browser only ever sees an <code>https://</code> URL with a valid certificate.
+        </p>
+        <p>
+          Once this is live, this section will turn into a full post with screenshots and
+          before/after diagrams of the DNS and TLS flow.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lab: Serverless contact form -->
+  <div class="story-overlay" data-story="lab-serverless-contact">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Live Lab Journal</div>
+      <div class="story-title">Designing a serverless contact form</div>
+      <div class="story-meta">Planned • API Gateway + Lambda + SES</div>
+      <div class="story-pill-row">
+        <span class="story-pill">Serverless pattern</span>
+        <span class="story-pill">No secrets in the front-end</span>
+        <span class="story-pill">Least privilege IAM roles</span>
+      </div>
+      <div class="story-body">
+        <p>
+          Right now, “Contact” is just a mailto link. It works, but it doesn’t teach me much
+          about building real backends. The goal of this lab is to replace that with a tiny
+          serverless API that accepts a message and drops it into my inbox.
+        </p>
+        <p>
+          The rough design:
+        </p>
+        <ul>
+          <li>Front-end form on this site posts JSON to an API Gateway endpoint.</li>
+          <li>API Gateway triggers a Lambda function that validates the payload and formats an email.</li>
+          <li>Lambda uses Amazon SES to send the email to me.</li>
+          <li>CloudWatch Logs capture each request for basic observability.</li>
+        </ul>
+        <p>
+          Security-wise, the interesting part is IAM: the Lambda role should only be able to
+          send messages via SES, not do anything else. No API keys or SMTP credentials will
+          live in the JavaScript – everything sensitive stays behind the AWS boundary.
+        </p>
+        <p>
+          Once built, this will be a clean example I can reference when talking about
+          serverless, API design, and least privilege in interviews.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project: Portfolio infra -->
+  <div class="story-overlay" data-story="proj-portfolio-infra">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Project Story</div>
+      <div class="story-title">Turning a static page into real AWS infrastructure</div>
+      <div class="story-meta">Deployed • S3 + CloudFront + IAM</div>
+      <div class="story-pill-row">
+        <span class="story-pill">Infra as a learning tool</span>
+        <span class="story-pill">Least privilege in practice</span>
+      </div>
+      <div class="story-body">
+        <p>
+          The first version of this portfolio could have lived on any random hosting site,
+          but that wouldn’t line up with where I’m trying to go in my career. I wanted the
+          infra itself to tell a story.
+        </p>
+        <p>
+          I set up:
+        </p>
+        <ul>
+          <li>A dedicated S3 bucket just for the portfolio static assets.</li>
+          <li>A CloudFront distribution as the only public-facing entry point.</li>
+          <li>IAM users split by purpose (admin vs. “just upload this file”).</li>
+        </ul>
+        <p>
+          One of the key lessons here was around <strong>blast radius</strong>. Instead of
+          one all-powerful user, I built smaller, focused identities and enforced MFA. If
+          one set of credentials ever leaked, it wouldn’t mean total account compromise.
+        </p>
+        <p>
+          This project is simple on paper, but it gives me a concrete example when I talk
+          about AWS, IAM, and secure-by-default thinking.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project: Break & Fix -->
+  <div class="story-overlay" data-story="proj-break-fix">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Project Story</div>
+      <div class="story-title">Designing a “break & fix” security lab</div>
+      <div class="story-meta">In progress • S3 + IAM + logging</div>
+      <div class="story-pill-row">
+        <span class="story-pill">Safe misconfigurations</span>
+        <span class="story-pill">Detection & response practice</span>
+      </div>
+      <div class="story-body">
+        <p>
+          Reading about misconfigurations is one thing. Causing them on purpose in a safe
+          environment and then cleaning up is different. This lab is meant to give me those
+          reps without putting anything real at risk.
+        </p>
+        <p>
+          Example scenarios I’m planning:
+        </p>
+        <ul>
+          <li>Opening an S3 bucket to the world, then tracing how that would be spotted and fixed.</li>
+          <li>Weak or overly broad IAM policies, then tightening them down to least privilege.</li>
+          <li>Reviewing logs to understand what actually happened during a “mistake.”</li>
+        </ul>
+        <p>
+          The goal is to get comfortable talking through: what went wrong, how I knew, which
+          AWS tools I used to see it, and how I’d prevent it next time. That’s the whole point
+          of a break & fix lab.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project: Cloud résumé -->
+  <div class="story-overlay" data-story="proj-cloud-resume">
+    <div class="story-panel">
+      <button class="story-close" type="button" aria-label="Close story">×</button>
+      <div class="story-kicker">Project Story</div>
+      <div class="story-title">Planning a cloud résumé & cert tracker</div>
+      <div class="story-meta">Planned • Front-end + data model</div>
+      <div class="story-pill-row">
+        <span class="story-pill">Career narrative</span>
+        <span class="story-pill">Cert timeline</span>
+      </div>
+      <div class="story-body">
+        <p>
+          Instead of just listing certs on LinkedIn, I want a page that actually shows the
+          journey: what I studied, what labs I built around each cert, and what I want to
+          stack next.
+        </p>
+        <p>
+          The idea is to keep the data structured enough that I could later back it with a
+          small API or pull it from something like DynamoDB, but keep the first version
+          simple: JSON or a static data block feeding the UI.
+        </p>
+        <p>
+          When this is built, a recruiter should be able to land on one page and see:
+          timeline, skills, labs, and where I’m trying to go next — all backed by the AWS
+          infra it runs on.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Landing overlay logic + section scroll reveal + story overlays
+    document.addEventListener('DOMContentLoaded', () => {
+      const landing = document.getElementById('landing');
+      const enterBtn = document.getElementById('enter-portfolio');
+      const topSection = document.getElementById('top');
+
+      if (enterBtn && landing && topSection) {
+        enterBtn.addEventListener('click', () => {
+          // trigger CSS transition
+          landing.classList.add('fade-out');
+
+          // after a short delay, scroll to the hero section
+          setTimeout(() => {
+            topSection.scrollIntoView({ behavior: 'smooth' });
+          }, 250);
+        });
+      }
+
+      // Section reveal on scroll
+      const revealSections = document.querySelectorAll('.section-reveal');
+
+      if ('IntersectionObserver' in window && revealSections.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        revealSections.forEach(sec => observer.observe(sec));
+      } else {
+        // Fallback: just show them if no IntersectionObserver support
+        revealSections.forEach(sec => sec.classList.add('visible'));
+      }
+
+      // Story overlays (card → full-screen memoir)
+      const storyCards = document.querySelectorAll('.card[data-story]');
+      const storyOverlays = document.querySelectorAll('.story-overlay');
+
+      const closeAllStories = () => {
+        storyOverlays.forEach(ov => ov.classList.remove('visible'));
+        document.body.style.overflow = '';
+      };
+
+      const openStory = (id) => {
+        const overlay = document.querySelector(`.story-overlay[data-story="${id}"]`);
+        if (!overlay) return;
+        overlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+      };
+
+      storyCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-story');
+          if (id) {
+            openStory(id);
+          }
+        });
+      });
+
+      storyOverlays.forEach(overlay => {
+        overlay.addEventListener('click', (event) => {
+          // click on backdrop or close button
+          if (
+            event.target.classList.contains('story-overlay') ||
+            event.target.closest('.story-close')
+          ) {
+            closeAllStories();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeAllStories();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
